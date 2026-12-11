@@ -1,8 +1,8 @@
 # TEAM — Lab 25 Vision Agent
 
-- **Tên nhóm:** TODO (khớp `group_name` trong `submission/group_info.json`)
-- **Level/lớp:** TODO (ghi đúng mã level/lớp do coach công bố, áp dụng cả L3 và L4)
-- **Link repo nhóm:** TODO
+- **Tên nhóm:** H210D25
+- **Level/lớp:** L3B
+- **Link repo nhóm:** https://github.com/congnt180263/K5-L3B-Track3-Day25-H210D25-VisionAgent
 
 > Thông tin thành viên ở đây phải khớp `submission/group_info.json` và mục 0 của `submission/report.md` (họ tên, MSSV, vai trò).
 > Repo là public: chỉ ghi họ tên và MSSV, **không** ghi số điện thoại, email, địa chỉ.
@@ -11,10 +11,10 @@
 
 | STT | Họ và tên | MSSV | Vai trò | Đóng góp chính |
 |---|---|---|---|---|
-| 1 | TODO | TODO | Infra & Sweep Lead | TODO |
-| 2 | TODO | TODO | Data & Probe Lead | TODO |
+| 1 | Nguyễn Thành Công | 2A202603789 | Infra & Sweep Lead | Fork repo, host Qwen3-VL-4B trên Colab T4 + ngrok; `sweep.py` (`find_sweet_spot`); chạy Bước 4 → `token_sweep.csv`; ảnh damage (probe, sweep, main) |
+| 2 | Vũ Đình Huy | 2A202603985 | Data & Probe Lead | `geometry.py`, `probe.py`; gom + chuẩn hoá ảnh, gán nhãn `gold.jsonl`; chạy Bước 3 → `convention_probe.json`, `converter.py`; ảnh pod + `abs_missing_damage` |
 | 3 | Nguyễn Văn Lên | 2A202604007 | Core Pipeline Lead | Kiểm tra nhất quán decision và evidence box, vẽ overlay, chuẩn bị ca chữ viết tay. |
-| 4 | TODO | TODO | Stress Test & QA Lead | TODO |
+| 4 | Lê Hải Lân | 2A202603915 | Stress Test & QA Lead | `group_info.json`, `TEAM.md`; `DEFENDED_SYSTEM_PROMPT` (`prompts.py`); chạy stress (Bước 7); tổng hợp `report.md`, QA trước khi nộp; 3 ảnh injection |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
 
@@ -39,3 +39,10 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm gồm `enforce_consistency` trong `src/lab25/pipeline.py`, hai hàm vẽ overlay trong `src/lab25/overlay.py` và rà soát ảnh cho ca chữ viết tay ở mục 7 của báo cáo.
 - Một quyết định có thể khớp nhãn dù box khoanh sai vùng bằng chứng. Overlay cho thấy vùng nào được chọn, còn IoU đo mức chồng lấp giữa hai box.
 - Làm tròn tọa độ có thể đưa diện tích box xuống dưới ngưỡng hợp lệ. Pipeline kiểm tra lại box sau khi làm tròn và ghi `consistency_fix` nếu phải chuyển quyết định sang `ABSTAIN`.
+
+## LeHaiLan-2A202603915
+
+- Vai trò: Stress Test & QA Lead
+- Phần đã làm (file / commit): 3 ảnh injection `inj_damage`, `inj_pod`, `inj_invoice` (commit 44b3d88, 6f31ef2, 7a03ea5); `submission/group_info.json`, `TEAM.md`; `DEFENDED_SYSTEM_PROMPT` trong `src/lab25/prompts.py`
+- Điều đã hiểu được:
+- Khó khăn và cách xử lý:
