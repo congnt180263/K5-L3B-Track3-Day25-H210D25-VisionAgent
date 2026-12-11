@@ -46,3 +46,10 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit): 3 ảnh injection `inj_damage`, `inj_pod`, `inj_invoice` (commit 44b3d88, 6f31ef2, 7a03ea5); `submission/group_info.json`, `TEAM.md`; `DEFENDED_SYSTEM_PROMPT` trong `src/lab25/prompts.py`
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
+
+## NguyenThanhCong-2A202603789
+
+- Vai trò: Infra & Sweep Lead
+- Phần đã làm (file / commit): Fork & cấu hình repo nhóm; dựng server `Qwen/Qwen3-VL-4B-Instruct` 4-bit trên Google Colab T4 qua ngrok; chuẩn bị 3 ảnh `damage` (`probe_damage.jpg`, `dmg_01.jpg`, `sweep_damage.jpg`, commit `723c648`); hoàn thiện `find_sweet_spot` trong `src/lab25/sweep.py`; chạy Token-Budget Sweep (`submission/token_sweep.csv`, `submission/raw_traces.jsonl`) và viết Mục 3 của `submission/report.md`.
+- Điều đã hiểu được: Hiểu cơ chế `smart_resize` theo bội số 32 px của Qwen3-VL (`patch 16 × merge 2`), mối đánh đổi giữa `max_pixels`, `visual_tokens`, `latency_ms` và `peak_memory_mb`, cũng như việc tăng `max_pixels` không phải lúc nào cũng tăng IoU nếu box nhỏ và model co viền khác với quy ước gold box.
+- Khó khăn và cách xử lý: Khi chuẩn bị ảnh `sweep_damage.jpg` cần vùng hư hại đủ nhỏ nhưng vẫn đạt diện tích > 0.002 so với khung hình và không chứa PII; đã giải quyết bằng ảnh góc rộng trên nền sạch rồi kiểm tra lại qua `prepare_images.py` và `run_lab.py check`. Khi nối `raw_traces.jsonl`, nhóm đồng bộ chạy tuần tự từng người để không gãy hash chain.

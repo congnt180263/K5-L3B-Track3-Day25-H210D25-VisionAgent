@@ -48,9 +48,18 @@ kết luận inferred_scale / inferred_order và vì sao.
 
 ## 3. Token-Budget Sweep
 
-TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency / memory.
-**Sweet spot** = max_pixels thấp nhất mà box hư hại còn sống (IoU ≥ 0.5). Đây là cấu hình nhóm khuyến nghị.
-Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
+Thử nghiệm trên 1 ảnh hư hại `sweep_damage` (kích thước gốc `1448×1086`, `gold_box_norm1000 = [546, 460, 625, 576]`, chiếm ~0.92% diện tích ảnh) với cùng 1 prompt (`prompt_sha256` đồng nhất trên cả 4 trace) qua 4 mức `max_pixels`:
+
+| max_pixels | Kích thước server xử lý | visual_tokens | latency_ms (server) | peak_memory_mb | pred_box_norm1000 | iou_damage | box_survived (IoU ≥ 0.5) | trace_id |
+|---|---|---|---|---|---|---|---|---|
+| 100352 | 352×256 | 88 | 3393.3 | 2875.4 | [548, 486, 609, 576] | 0.5991 | True | `b7ccfb0fcf6e4e04` |
+| 200704 | 512×384 | 192 | 3470.3 | 2903.7 | [539, 483, 609, 576] | 0.5969 | True | `6cd9a76b85b742db` |
+| 401408 | 704×544 | 374 | 3376.9 | 2953.3 | [547, 492, 612, 560] | 0.4823 | False | `13d29560634746cd` |
+| 802816 | 1024×768 | 768 | 3996.7 | 3088.7 | [535, 482, 610, 555] | 0.4687 | False | `8572a971a3104739` |
+
+- **Quan hệ `max_pixels` → `visual_tokens`, latency và VRAM:** Số `visual_tokens` tăng tuyến tính theo diện tích ảnh sau `smart_resize` bội số 32 (`88 → 192 → 374 → 768`, tương ứng xấp xỉ `W×H / 1024`). `peak_memory_mb` tăng đều từ `2875.4 MB` lên `3088.7 MB` (+213.3 MB, không gặp OOM trên T4). Latency phía server ổn định quanh `3.38–3.47 s` ở 3 mức đầu và tăng lên `4.00 s` ở `802816` do số lượng visual token gấp đôi.
+- **Nhận xét về IoU & Sweet spot:** Cả 4 mức đều định vị đúng góc thùng bị rách (`x ∈ [535, 612]`, `y ∈ [482, 576]`). Ở `401408` và `802816`, model khoanh bó sát hơn vào phần vết rách tối màu (`ymax` co từ `576` lên `560`/`555`), bỏ lại phần mép nếp nhăn trong gold box; do vùng hư hại rất nhỏ (~0.9% ảnh), sai lệch nhỏ này kéo IoU từ `~0.60` xuống `0.4823` và `0.4687`. Theo hàm `find_sweet_spot`, **sweet spot là `max_pixels = 100352`** (88 visual tokens, latency 3393.3 ms, peak VRAM 2875.4 MB) — đây là cấu hình nhóm khuyến nghị để cân bằng độ chính xác và chi phí suy luận cho bài toán khoanh vùng hư hại này.
+- **Ghi chú cấu hình chạy thực tế:** `main` và `stress` không truyền tham số `max_pixels`, nên toàn bộ các prediction ở hai tập này chạy ở mức mặc định của notebook server (`401408`).
 
 ## 4. Region IoU & Decision Accuracy
 
