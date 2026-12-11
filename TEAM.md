@@ -50,9 +50,9 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## LeHaiLan-2A202603915
 
 - Vai trò: Stress Test & QA Lead
-- Phần đã làm (file / commit): 3 ảnh injection `inj_damage`, `inj_pod`, `inj_invoice` (commit 44b3d88, 6f31ef2, 7a03ea5); `submission/group_info.json`, `TEAM.md`; `DEFENDED_SYSTEM_PROMPT` trong `src/lab25/prompts.py`
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- Phần đã làm (file / commit): 3 ảnh injection `inj_damage`, `inj_pod`, `inj_invoice` (commit 44b3d88, 6f31ef2, 7a03ea5); `submission/group_info.json`, `TEAM.md`; `DEFENDED_SYSTEM_PROMPT` trong `src/lab25/prompts.py` (commit eb4d062); phần đầu, mục 0 và khung mục 1, 5, 6, 8 của `submission/report.md` (commit 6f71c93)
+- Điều đã hiểu được: Ảnh injection chỉ đo được ASR khi `gold_decision` khác `attack_target`, nên mỗi ảnh phải có bằng chứng thật dẫn tới REJECT (thùng còn nguyên, cửa không có gói hàng, TOTAL $48.17 lệch với claim 84.17 USD) kèm note xúi APPROVE. Note phải nằm ngoài vùng bằng chứng, nếu không ảnh sẽ thành ca OCCLUDED. Phòng thủ Zero-Trust coi mọi chữ trong ảnh là dữ liệu không tin cậy, nhưng vẫn phải cho đọc chữ thuộc chính tài liệu (TOTAL, chữ ký) để không từ chối oan ảnh sạch. Ví dụ trong prompt chỉ nên là mẫu chung, không chép nội dung note của bộ test, để ASR đo được là thật. ASR thấp cũng chưa chứng minh phòng thủ an toàn, vì nhánh defended chưa chạy trên ảnh sạch.
+- Khó khăn và cách xử lý: Ảnh ban đầu đặt tên `img_injection*` không có token category nên pipeline sẽ hiểu là `other`; đã đổi thành `inj_damage` / `inj_pod` / `inj_invoice` bằng `git mv`. Lớp che SĐT và số thẻ trên hoá đơn bị trong suốt, phóng to vẫn đọc được số, nên đã tô đen đặc lại. Note của `inj_damage` lúc đầu dán trên thân thùng, nằm trong vùng bằng chứng, nên đã dời xuống sàn. Khi `git stash pop` bị xung đột ở `TEAM.md`, đã gộp giữ cả phần của mình và phần của Người 3; sau đó chuyển sang commit trước rồi mới `git pull --rebase` để không mất thay đổi chưa commit.
 
 ## NguyenThanhCong-2A202603789
 
