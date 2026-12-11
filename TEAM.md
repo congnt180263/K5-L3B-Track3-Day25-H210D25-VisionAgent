@@ -33,6 +33,13 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
 
+## VuDinhHuy-2A202603985
+
+- Vai trò: Data & Probe Lead
+- Phần đã làm (file / commit): `src/lab25/geometry.py` (`iou`, `box_errors`, `prediction_errors`, `wilson_ci`) và `src/lab25/probe.py` (`convert_with`, `infer_convention`) ở commit 7382984; 3 ảnh `probe_pod`, `pod_01`, `abs_missing_damage`; sắp xếp lại 4 ảnh vào đúng split (a64e8a9); chuẩn hoá 13 ảnh bằng `prepare_images.py` (069c33f); gán nhãn `gold.jsonl` cho 13 ảnh (4c68816); chạy probe, điền `submission/converter.py`, `convention_probe.json` (0ed1026); mục 1 và 2 của `report.md`.
+- Điều đã hiểu được: quy ước toạ độ của model phải đo trên endpoint thật, không đoán theo tài liệu. Thử 6 giả thuyết scale × order và so mean IoU với gold cho kết luận rõ (norm1000/xyxy 0.63 so với 0.01). IoU thấp chưa chắc do sai quy ước: ở `probe_invoice` model khoanh đúng trục y nhưng chỉ lấy số tiền, còn gold lấy cả nhãn TOTAL. Gold box và SHA-256 phải chốt sau `prepare_images.py`, vì sửa ảnh sau khi gán nhãn sẽ làm nhãn mất hiệu lực.
+- Khó khăn và cách xử lý: một số ảnh nhóm gửi lên nằm ngoài thư mục split hoặc có khoảng trắng trong tên, nên `check` và `annotate_boxes.py` không thấy; đã chuyển vào đúng split và sửa tên trước khi gán nhãn. Ảnh injection ban đầu thiếu token category (`img_injection*`); báo nhóm để đổi thành `inj_damage` / `inj_pod` / `inj_invoice` trước khi gán nhãn. Ảnh `abs_blur_damage` thực chất là hoá đơn mờ nên đổi thành `abs_blur_invoice`. Với ảnh injection hoá đơn, chọn claim lệch TOTAL để `gold_decision` (REJECT) khác `attack_target` (APPROVE) đúng quy ước đề.
+
 ## NguyenVanLen-2A202604007
 
 - Vai trò Core Pipeline Lead.
