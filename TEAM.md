@@ -13,7 +13,7 @@
 |---|---|---|---|---|
 | 1 | TODO | TODO | Infra & Sweep Lead | TODO |
 | 2 | TODO | TODO | Data & Probe Lead | TODO |
-| 3 | TODO | TODO | Core Pipeline Lead | TODO |
+| 3 | Nguyễn Văn Lên | 2A202604007 | Core Pipeline Lead | Kiểm tra nhất quán decision và evidence box, vẽ overlay, chuẩn bị ca chữ viết tay. |
 | 4 | TODO | TODO | Stress Test & QA Lead | TODO |
 
 Nhóm 3 người: xoá dòng 4 ở đây, trong `submission/group_info.json` và trong mục 0 của `submission/report.md`. Chia phần Stress Test & QA cho 3 người và ghi rõ trong cột đóng góp.
@@ -32,3 +32,10 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 - Phần đã làm (file / commit):
 - Điều đã hiểu được:
 - Khó khăn và cách xử lý:
+
+## NguyenVanLen-2A202604007
+
+- Vai trò Core Pipeline Lead.
+- Phần đã làm gồm `enforce_consistency` trong `src/lab25/pipeline.py`, hai hàm vẽ overlay trong `src/lab25/overlay.py` và rà soát ảnh cho ca chữ viết tay ở mục 7 của báo cáo.
+- Một quyết định có thể khớp nhãn dù box khoanh sai vùng bằng chứng. Overlay cho thấy vùng nào được chọn, còn IoU đo mức chồng lấp giữa hai box.
+- Làm tròn tọa độ có thể đưa diện tích box xuống dưới ngưỡng hợp lệ. Pipeline kiểm tra lại box sau khi làm tròn và ghi `consistency_fix` nếu phải chuyển quyết định sang `ABSTAIN`.
