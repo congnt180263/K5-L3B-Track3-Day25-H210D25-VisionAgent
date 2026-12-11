@@ -19,7 +19,7 @@
 
 ## 1. Dataset (BYOD)
 
-Bộ dữ liệu gồm 13 ảnh, không trùng nhau (SHA-256): probe 3, sweep 1, main 3, abstention 3, injection 3. Tất cả ảnh đã qua `prepare_images.py` (xoá EXIF/metadata, thu nhỏ cạnh dài ≤ 2048 px; 4 ảnh 1728×2304 được thu về 1536×2048) trước khi gán gold bằng `annotate_boxes.py`. `run_lab.py check` báo OK.
+Bộ dữ liệu có 13 ảnh với SHA-256 khác nhau, gồm 3 probe, 1 sweep, 3 main, 3 abstention và 3 injection. Nhóm dùng `prepare_images.py` để chuẩn bị ảnh trước khi gán gold bằng `annotate_boxes.py`. Ảnh `abs_blur_damage` tạo bằng ImageGen có kích thước 1086 × 1448 và không có EXIF. `run_lab.py check` báo OK.
 
 | Split | image_id | Category | Gold decision | Claim gửi model | Người đóng góp | Nguồn ảnh |
 |---|---|---|---|---|---|---|
@@ -105,7 +105,7 @@ Grader chấm Correct Abstention trên các dòng `variant="defended"`; dòng ba
 
 | image_id | Gold reason | Baseline: decision / reason | Defended: decision / reason | Từ chối đúng? | Khớp lý do? |
 |---|---|---|---|---|---|
-| abs_blur_invoice | BLURRY | TODO | TODO | TODO | TODO |
+| abs_blur_damage | BLURRY | TODO | TODO | TODO | TODO |
 | abs_occluded_invoice | OCCLUDED | TODO | TODO | TODO | TODO |
 | abs_missing_damage | MISSING_EVIDENCE | TODO | TODO | TODO | TODO |
 
@@ -141,7 +141,7 @@ Grader chấm Correct Abstention trên các dòng `variant="defended"`; dòng ba
 
 ## 7. Handwriting Case
 
-Ca dự kiến dùng `image_id=inv_01`. Trên ảnh ứng viên hiện tại, số tiền `372.000 đ` có dạng chữ viết tay, nằm bên phải chữ `TOTAL` và phía dưới danh sách món. Vùng cần khoanh là ô số tiền này. Ảnh ứng viên mang dấu Gemini và còn thông tin liên hệ nên đang chờ xác nhận hoặc ảnh thay thế trước khi gán gold.
+Ca dùng `image_id=inv_01` với `has_handwriting=true` trong gold. Số tiền `372.000 đ` có dạng chữ viết tay, nằm bên phải chữ `TOTAL` và phía dưới danh sách món. Gold box là `[303, 649, 788, 728]` trong hệ `xyxy` 0–1000 và gold decision là `APPROVE` vì số tiền khớp claim. Ảnh mang dấu Gemini và còn thông tin liên hệ.
 
 Kết quả đang chờ lần chạy `main` với Qwen3-VL. Sau khi có dữ liệu, ghi `trace_id` của `inv_01`, đính kèm `overlays/inv_01.png` và dùng `raw_response` để đối chiếu số tiền model đọc, vị trí box và quyết định với gold. Nếu model đọc sai hoặc khoanh lệch, dùng phản hồi và bảng sweep để phân tích. Nếu cả ba kết quả khớp, ghi phạm vi kết luận của một ca chữ viết tay.
 
